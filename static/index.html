@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realtime Analytics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <h1>Realtime Analytics</h1>
+      <p class="sub">Synthetic product traffic, aggregated live over Server-Sent Events.</p>
+    </div>
+    <p class="status"><span id="dot" class="dot off"></span><span id="status-text">connecting…</span></p>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><span class="kpi-label">Page views</span><span class="kpi-value" id="k-views">–</span><span class="kpi-sub" id="k-views-w">–</span></div>
+    <div class="kpi"><span class="kpi-label">Signups</span><span class="kpi-value" id="k-signups">–</span><span class="kpi-sub" id="k-signups-w">–</span></div>
+    <div class="kpi"><span class="kpi-label">Purchases</span><span class="kpi-value" id="k-purchases">–</span><span class="kpi-sub" id="k-purchases-w">–</span></div>
+    <div class="kpi"><span class="kpi-label">Revenue</span><span class="kpi-value" id="k-revenue">–</span><span class="kpi-sub" id="k-revenue-w">–</span></div>
+    <div class="kpi"><span class="kpi-label">Events / sec</span><span class="kpi-value" id="k-rate">–</span><span class="kpi-sub">last 5 seconds</span></div>
+  </section>
+
+  <section class="grid">
+    <div class="card wide">
+      <h2>Traffic — last 60 seconds</h2>
+      <canvas id="chart-traffic" width="1120" height="300"></canvas>
+      <div class="legend"><span class="sw views"></span>views<span class="sw signups"></span>signups<span class="sw purchases"></span>purchases</div>
+    </div>
+    <div class="card">
+      <h2>Conversion funnel</h2>
+      <canvas id="chart-funnel" width="520" height="300"></canvas>
+      <p class="note" id="funnel-note">–</p>
+    </div>
+    <div class="card">
+      <h2>Traffic sources (60s)</h2>
+      <canvas id="chart-sources" width="520" height="300"></canvas>
+      <ul class="mini-list" id="source-list"></ul>
+    </div>
+    <div class="card">
+      <h2>Top pages (60s)</h2>
+      <ul class="mini-list big" id="page-list"></ul>
+    </div>
+    <div class="card wide">
+      <h2>Live feed</h2>
+      <ul class="feed" id="feed"></ul>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
